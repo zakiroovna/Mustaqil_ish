@@ -1,0 +1,1487 @@
+/* =========================================
+   1. GLOBAL SOZLAMALAR VA TYPOGRAPHY
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. HERO SECTION (ASOSIY EKRAN)
+   ========================================= */
+.hero-wrapper {
+    position: relative;
+    min-height: 100vh;
+    padding: 40px 10%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: 
+        radial-gradient(circle at 85% 50%, rgba(105, 20, 130, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 15% 65%, rgba(60, 70, 180, 0.15) 0%, transparent 30%);
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-start; /* Elementlarni chapga yig'adi */
+    align-items: center;
+    gap: 80px; /* NoTab va Login orasidagi masofa. Xohlasangiz 60px qilib qisqartiring */
+    padding: 30px 10%; /* Ikki yondan joy tashlash */
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cube-img {
+    width: 45px;
+    height: 45px;
+}
+
+.brand-text {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+/* Login Tugmasi */
+.login-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.login-text {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+/* Hero Content */
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    z-index: 10;
+    margin-top: 50px; /* Tepadan biroz tushirish */
+}
+
+.text-section {
+    flex: 1;
+    max-width: 600px;
+}
+
+.text-section h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 50px;
+}
+
+.description-box {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.slanted-line {
+    width: 3px;
+    height: 90px;
+    background-color: #ffffff;
+    transform: rotate(30deg);
+    border-radius: 2px;
+}
+
+.description-box p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Telefon Maketi Qismi */
+.image-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-phone-mockup {
+    position: relative;
+    width: 320px;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    
+    /* MANA SHU KOD TEPAGA SURADI */
+    transform: translateY(-50px); 
+}
+
+/* 2. Telefon ramkasi (ustki qavat) */
+.frame-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 10; /* Ramka har doim ustida bo'lishi shart */
+    pointer-events: none;
+}
+
+/* 3. ICHKI EKRAN (Rasm turadigan joy) */
+.hero-app-screen {
+    position: absolute;
+    /* Ramka ichiga rasm "qulflanib" qolishi uchun bu foizlar iPhone X uchun ideal */
+    top: 1.2%;     
+    bottom: 1.2%;  
+    left: 4.5%;    
+    right: 4.5%;   
+    
+    background-color: #0b0e14;
+    border-radius: 36px; /* Burchaklarni ramkaga moslaydi */
+    z-index: 1;    /* Ramkaning orqasiga yashiradi */
+    overflow: hidden; /* Rasm ramkadan tashqariga chiqib ketmasligi uchun */
+}
+
+/* 4. Rasmni o'zi */
+.inner-app-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rasmni cho'zmasdan butun ekranga to'g'ri yoyadi */
+    display: block;
+}
+
+/* App Download Section */
+.download-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-bottom: 40px; /* Pastdan biroz bo'sh joy */
+    z-index: 10;
+}
+
+.download-section h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.store-badges {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.badge-link img {
+    height: 45px;
+    width: auto;
+    border-radius: 8px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.badge-link:hover img {
+    transform: scale(1.05);
+}
+/* =========================================
+   3. KICHIK KOMPONENTLAR (Cookie, Cards)
+   ========================================= */
+.cookie-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #21242d;
+    padding: 25px 10%;
+}
+
+.cookie-banner p {
+    color: #a0a0a0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.cookie-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #555555;
+    padding: 10px 40px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.cookie-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Contact Cards */
+.contact-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 80px 10%;
+    background-color: #000000;
+}
+
+.info-card {
+    border: 1px solid #333333;
+    border-radius: 16px;
+    padding: 50px 40px;
+    flex: 1;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.info-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 60px;
+}
+
+.card-link {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    font-size: 18px;
+    font-weight: 500;
+    align-self: flex-start;
+}
+
+/* =========================================
+   4. MISSION SECTION
+   ========================================= */
+.mission-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: #000000;
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+.mission-left {
+    width: 50%;
+    position: relative;
+}
+
+.mission-left img {
+    height: 650px;
+    width: auto;
+    max-width: none;
+    position: relative;
+    left: -100px;
+    transform: rotate(90deg); 
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.9));
+}
+
+.mission-right {
+    width: 50%;
+    padding-left: 5%;
+    padding-right: 10%;
+}
+
+.text-glow-wrapper {
+    position: relative;
+    max-width: 450px;
+}
+
+.text-glow-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.2) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.text-glow-wrapper h2, 
+.text-glow-wrapper p {
+    position: relative;
+    z-index: 1;
+}
+
+.text-glow-wrapper h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.text-glow-wrapper p {
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+/* =========================================
+   5. ID SCANNER SECTION
+   ========================================= */
+.id-scanner-section {
+    position: relative;
+    width: 100%;
+    padding: 100px 0;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.scanner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 50px;
+}
+
+.scanner-text {
+    flex: 0.8;
+    max-width: 350px;
+    padding-bottom: 40px;
+}
+
+.scanner-text h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.scanner-text p {
+    font-size: 15px;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+.scanner-phones {
+    display: flex;
+    gap: 25px;
+    flex: 1.2;
+}
+
+.phone-mockup {
+    position: relative;
+    width: 280px; 
+    flex-shrink: 0;
+}
+
+.phone-frame-img {
+    width: 100%;
+    display: block;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.phone-screen {
+    position: absolute;
+    top: 3%;
+    bottom: 3%;
+    left: 5%;
+    right: 5%;
+    background-color: #0b0e14;
+    border-radius: 30px;
+    padding: 25px 20px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    margin-bottom: 25px;
+}
+
+.back-arrow-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.app-title {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+/* Steps Indicator */
+.steps-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: auto;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.step .circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #888888;
+    color: #0b0e14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.step .circle.check {
+    background-color: #ffffff;
+}
+
+.step span {
+    color: #888888;
+    font-size: 11px;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background-color: #888888;
+    margin: 0 -5px;
+    transform: translateY(-10px);
+    z-index: 1;
+}
+
+.check-line {
+    background-color: #ffffff;
+}
+
+.app-body {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.instruction-text {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background-color: #313541;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.success-body {
+    margin-top: auto;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   6. BI TOOL INTEGRATION
+   ========================================= */
+.bi-section {
+    background-color: #000000;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.bi-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.bi-text-wrap {
+    width: 35%;
+    position: relative;
+    z-index: 2;
+}
+
+.bi-text-wrap::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.15) 0%, transparent 60%);
+    filter: blur(50px);
+    z-index: -1;
+}
+
+.bi-text-wrap h2 {
+    font-size: 46px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.bi-text-wrap p {
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+.bi-img-wrap {
+    width: 60%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.bi-img-wrap img {
+    width: 100%;
+    max-width: 780px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+    transform: translate(120px, 30px); 
+}
+.store-buttons {
+    display: flex;
+    align-items: center; /* Ikkalasini o'rtadan tekislaydi */
+    gap: 15px; /* Tugmalar orasidagi masofa */
+}
+
+.store-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Tugmalar orasidagi joy */
+}
+
+.store-buttons a {
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.store-buttons a:hover {
+    transform: scale(0.95);
+}
+
+/* Ikkala rasmga ham bir xil 45px balandlik beramiz */
+.store-buttons a img {
+    height: 45px !important; 
+    width: auto !important;
+    display: block;
+}
+@media (max-width: 900px) {
+    .bi-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .bi-text-wrap, .bi-img-wrap {
+        width: 100%;
+    }
+    .bi-text-wrap {
+        margin-bottom: 50px;
+    }
+    .bi-text-wrap::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .bi-img-wrap {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   7. QR CODE SECTION
+   ========================================= */
+.qr-code-section {
+    background-color: #000000;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 1) 100%),
+        url('images/dj-mixer-bg.jpg');
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.qr-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.qr-text-box {
+    flex: 0.45;
+    color: #ffffff;
+    z-index: 2;
+}
+
+.qr-text-box h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.qr-text-box p {
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 400px;
+}
+
+.qr-images-box {
+    flex: 0.55;
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cocktail-img {
+    position: absolute;
+    right: -25%;
+    top: 15%;
+    transform: translateY(-50%);
+    width: 450px;
+    height: auto;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+.phone-wrapper {
+    position: absolute;
+    border-radius: 35px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.phone-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+.phone-front {
+    width: 280px;
+    left: 10%;
+    top: 15%;
+    z-index: 3;
+}
+
+.phone-back {
+    right: -10%;
+    bottom: -12%;
+    width: 250px;
+    z-index: 2;
+    filter: drop-shadow(0 25px 40px rgba(0,0,0,0.9));
+}
+
+@media (max-width: 900px) {
+    .qr-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .qr-text-box {
+        margin-bottom: 60px;
+    }
+    .qr-text-box p {
+        margin: 0 auto 40px auto;
+    }
+    .store-buttons {
+        justify-content: center;
+    }
+    .qr-images-box {
+        width: 100%;
+        min-height: 600px;
+    }
+    .cocktail-img {
+        right: 50%;
+        transform: translate(50%, -50%);
+    }
+}
+
+/* =========================================
+   8. GENERATE QR SECTION
+   ========================================= */
+.generate-qr-section {
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, rgba(35, 15, 50, 0.6) 0%, #000000 60%);
+    padding: 100px 0 150px 0;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bg-notab-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200vw;
+    text-align: center;
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: 10px;
+}
+
+.qr-generate-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.center-mockup {
+    margin: 0 auto;
+    width: 290px;
+    height: 590px;
+    position: relative;
+    z-index: 5;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
+}
+
+.center-mockup .frame-img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.app-screen {
+    position: absolute;
+    top: 15px; 
+    left: 15px; 
+    right: 15px; 
+    bottom: 15px; 
+    background-color: #090c10; 
+    color: #ffffff;
+    padding: 40px 20px 20px 20px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    z-index: 1; 
+    border-radius: 35px;
+    overflow: hidden;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.back-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.back-btn svg {
+    margin-right: 2px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.qr-container img {
+    width: 220px;
+    height: 220px;
+    background-color: #ffffff;
+    padding: 10px; 
+    border-radius: 8px;
+}
+
+.info-text {
+    text-align: center;
+    margin-bottom: auto; 
+    width: 100%;
+}
+
+.info-text p {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.timer-section {
+    text-align: center;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.timer-label {
+    font-size: 13px;
+    color: #a0a0a0; 
+    margin-bottom: 10px;
+}
+
+.timer-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.scan-arrow-box {
+    position: absolute;
+    top: 35%;
+    right: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.scan-arrow-box p {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-left: 25px;
+    color: #ffffff;
+}
+
+.bottom-titles {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.left-title h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.right-desc {
+    padding-bottom: 10px;
+}
+
+.right-desc p {
+    font-size: 13px;
+    color: #a0a0a0;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.bottom-features {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 120px;
+    padding: 0 20px;
+}
+
+.feature-text {
+    max-width: 380px;
+}
+
+.feature-text h2 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.feature-text p {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .scan-arrow-box {
+        display: none;
+    }
+    .bottom-titles {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+    .bottom-features {
+        justify-content: center;
+        text-align: center;
+        margin-top: 60px;
+    }
+    .bg-notab-text {
+        font-size: 100px;
+    }
+}
+
+/* =========================================
+   9. ADVANCED ORDERING (3D Telefon)
+   ========================================= */
+.advanced-ordering-section {
+    position: relative;
+    background-color: #000000;
+    padding: 80px 0 150px 0;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.ordering-header {
+    text-align: right;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+    padding-right: 15%;
+    position: relative;
+    z-index: 10;
+}
+
+.ordering-header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.ordering-header p {
+    font-size: 14px;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+.phone-3d-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+}
+
+.main-3d-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.8));
+}
+
+.feature-tooltip {
+    position: absolute;
+    background-color: rgba(10, 10, 10, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 18px 24px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.tooltip-top-right { top: 25%; right: -5%; }
+.tooltip-mid-left { top: 45%; left: -15%; }
+.tooltip-bottom-left { bottom: 25%; left: 10%; padding: 12px 20px; }
+.tooltip-bottom-right { bottom: 30%; right: 5%; }
+
+.bg-outline-text-bottom {
+    position: absolute;
+    bottom: -80px;
+    left: -5%;
+    width: 110%;
+    font-size: 200px;
+    font-weight: 900;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+    z-index: 1;
+    pointer-events: none;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .ordering-header {
+        text-align: center;
+        padding-right: 0;
+    }
+    .feature-tooltip {
+        position: relative;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        margin: 10px auto;
+        text-align: center;
+    }
+    .phone-3d-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .bg-outline-text-bottom {
+        font-size: 100px;
+        bottom: -20px;
+    }
+}
+
+/* =========================================
+   10. HORIZONTAL GLITCH BO'LIMI
+   ========================================= */
+.horizontal-glitch-section {
+    position: relative;
+    background-color: #000000;
+    padding: 120px 0;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.massive-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.massive-bg-text span {
+    font-size: 140px; 
+    font-weight: 900;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+    letter-spacing: 8px;
+    white-space: nowrap;
+}
+
+.horizontal-phone-container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.horizontal-mockup {
+    position: relative;
+    width: 580px; 
+    height: 280px;
+    filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.9));
+}
+
+.h-frame-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px; 
+    height: 580px;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.h-app-screen {
+    position: absolute;
+    top: 15px; 
+    bottom: 15px; 
+    left: 40px; 
+    right: 15px; 
+    background-color: #0b0e14;
+    z-index: 5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.glitch-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .horizontal-mockup {
+        width: 360px;
+        height: 175px;
+    }
+    .h-frame-img {
+        width: 175px;
+        height: 360px;
+    }
+    .h-app-screen {
+        top: 8px; bottom: 8px; left: 25px; right: 8px;
+        border-radius: 12px;
+    }
+    .massive-bg-text span {
+        font-size: 70px;
+    }
+}
+
+/* =========================================
+   11. GET IN TOUCH (ALOQA)
+   ========================================= */
+.contact-form-section {
+    position: relative;
+    background-color: #000000;
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(60, 20, 70, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(40, 20, 80, 0.4) 0%, transparent 40%);
+    padding: 100px 0 120px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    font-size: 15px;
+    color: #cccccc;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 20px 25px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #333333;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); 
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #b3b3b3;
+    font-weight: 500;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+.form-submit {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.send-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    padding: 16px 120px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .contact-header h2 {
+        font-size: 34px;
+    }
+    .send-btn {
+        width: 100%;
+        padding: 16px 0;
+    }
+}
+
+/* =========================================
+   12. FOOTER VA YUKLAB OLISH
+   ========================================= */
+.footer-download-section {
+    position: relative;
+    background-color: #000000;
+    background-image: radial-gradient(circle at 0% 100%, rgba(50, 20, 80, 0.4) 0%, transparent 40%);
+    padding: 80px 0 60px 0;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+}
+.download-app-wrapper {
+    text-align: center;
+    margin-bottom: 120px;
+}
+
+.download-app-wrapper h3 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.app-buttons {
+    display: flex;
+    justify-content: flex-start; /* Yoki markazda turishi uchun center */
+    align-items: center; /* Ikkala tugmani o'rtadan chiziqqa tekislaydi */
+    gap: 15px;
+}
+
+.app-btn {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.app-btn:hover {
+    transform: scale(0.95);
+}
+
+/* 1. APP STORE tugmasi uchun aniq o'lcham */
+.app-btn:first-child img {
+    height: 45px; /* App store balandligi */
+    width: auto;
+    display: block;
+}
+
+/* 2. GOOGLE PLAY tugmasi uchun aniq o'lcham (kattalashib ketmasligi uchun) */
+.app-btn:last-child img {
+    height: 42px; /* App Store bilan vizual bir xil bo'lishi uchun buni biroz kichikroq qilamiz */
+    width: auto;
+    display: block;
+}
+
+.app-buttons a:hover img {
+    transform: scale(1.05);
+}
+
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.footer-brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer-contact p {
+    font-size: 14px;
+    color: #cccccc;
+    margin: 0 0 5px 0;
+}
+
+.footer-contact a {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-copyright p {
+    font-size: 14px;
+    color: #ffffff;
+    margin: 0;
+    font-weight: 600;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: right;
+}
+
+.footer-right a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-right a:hover {
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .main-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+    .footer-right {
+        text-align: left;
+    }
+    .app-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .app-buttons img {
+        height: 55px;
+    }
+}
